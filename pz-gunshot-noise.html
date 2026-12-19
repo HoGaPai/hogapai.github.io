@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- 修改時間：2026-12-19 14:35（第一版：PZ 槍聲與吸引殭屍相關伺服器參數） -->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PZ 槍聲與吸引殭屍的伺服器參數</title>
+<style>
+:root{--bg:#14161a;--card:#1d2026;--line:#2c313a;--text:#e6e6e6;--sub:#a8b0bc;--good:#7ee787;--bad:#ff8a80;--accent:#ff9f43;--star:#ffd54f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Microsoft JhengHei","PingFang TC",sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:28px;margin:0 0 4px;color:var(--accent)}
+h2{font-size:20px;margin:30px 0 10px}
+.meta{color:var(--sub);font-size:14px;margin-bottom:22px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:10px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.hero .big{font-size:44px;font-weight:700;color:var(--star);line-height:1}
+.hero .lbl{color:var(--sub);font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;margin-bottom:8px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#252a32;color:var(--sub);font-weight:600;font-size:14px}
+tr:last-child td{border-bottom:none}
+code{background:#262b33;padding:1px 6px;border-radius:5px;font-size:14px;color:#ffcf99;white-space:nowrap}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:13px;white-space:nowrap}
+.t-max{background:#3a1d1d;color:var(--bad)}
+.t-def{background:#1d3320;color:var(--good)}
+.t-on{background:#3a2f12;color:var(--star)}
+.small{color:var(--sub);font-size:14px}
+.note{border-left:4px solid var(--accent);background:#221d16;padding:12px 16px;border-radius:6px;margin:24px 0}
+.note h2{margin:0 0 6px;font-size:18px;color:var(--accent)}
+ul{margin:0;padding-left:20px}
+li{margin:3px 0}
+@media(max-width:640px){th,td{padding:8px}code{white-space:normal}}
+</style>
+</head>
+<body>
+<main>
+<h1>Project Zomboid：槍聲與吸引殭屍的伺服器參數</h1>
+<div class="meta">整理日期：2026-12-19　｜　以 42.23 版多人伺服器 sandbox 設定為準　｜　「目前」欄是本伺服器現在的設定</div>
+
+<div class="hero">
+  <div><div class="big">2.0 倍</div><div class="lbl">槍聲傳播距離（已是最大值）</div></div>
+  <div class="small">本伺服器的 <code>FirearmNoiseMultiplier</code> 設在上限 2.0：<br>殭屍聽到槍聲的距離是遊戲預設的兩倍，開槍會引來比平常多很多的殭屍。</div>
+</div>
+
+<h2>一、槍聲本身</h2>
+<table>
+<thead><tr><th>參數</th><th>意思</th><th>目前</th><th>範圍／預設</th></tr></thead>
+<tbody>
+<tr><td><code>FirearmNoiseMultiplier</code></td><td>殭屍聽到槍聲的距離倍率</td><td><span class="tag t-max">2.0（最大）</span></td><td>0.2～2.0，預設 1.0</td></tr>
+</tbody>
+</table>
+
+<h2>二、殭屍的聽覺與追聲音</h2>
+<table>
+<thead><tr><th>參數</th><th>意思</th><th>目前</th></tr></thead>
+<tbody>
+<tr><td><code>Hearing</code></td><td>殭屍聽覺範圍<br><span class="small">1 極靈敏／2 普通／3 差／4 隨機／5 普通～差隨機</span></td><td><span class="tag t-def">5（預設）</span></td></tr>
+<tr><td><code>FollowSoundDistance</code></td><td>殭屍會朝最後聽到的聲音走多遠（格）<br><span class="small">範圍 10～1000</span></td><td><span class="tag t-def">100（預設）</span></td></tr>
+<tr><td><code>Memory</code></td><td>殭屍看到或聽到玩家後記住多久</td><td><span class="tag t-def">2 普通</span></td></tr>
+</tbody>
+</table>
+
+<h2>三、消音器模組（ISIL）</h2>
+<table>
+<thead><tr><th>參數</th><th>意思</th><th>目前</th></tr></thead>
+<tbody>
+<tr><td><code>ProfessionalNoiseReduction</code></td><td>正式消音器減少多少 % 槍聲</td><td><span class="tag t-def">60（預設）</span></td></tr>
+<tr><td><code>MetalPipeNoiseReduction</code></td><td>鐵管土製消音器減少多少 % 槍聲</td><td><span class="tag t-def">40（預設）</span></td></tr>
+</tbody>
+</table>
+
+<h2>四、其他會把殭屍引過來的聲音</h2>
+<table>
+<thead><tr><th>參數</th><th>意思</th><th>目前</th></tr></thead>
+<tbody>
+<tr><td><code>MetaEvent</code></td><td>遠方槍聲、尖叫等會引殭屍的隨機事件</td><td><span class="tag t-def">2 偶爾</span></td></tr>
+<tr><td><code>Helicopter</code></td><td>直升機事件（會帶一大群殭屍跟著移動）</td><td><span class="tag t-def">2 一次</span></td></tr>
+<tr><td><code>Alarm</code></td><td>闖空門觸發房屋警報的機率</td><td><span class="tag t-def">4 偶爾</span></td></tr>
+<tr><td><code>CarAlarm</code></td><td>找到的車子有警報的機率</td><td><span class="tag t-def">3 少見</span></td></tr>
+<tr><td><code>TriggerHouseAlarm</code></td><td>殭屍破門窗也會觸發房屋警報</td><td><span class="tag t-on">開</span></td></tr>
+<tr><td><code>SirenEffectsZombies</code></td><td>車輛警笛會吸引殭屍</td><td><span class="tag t-on">開</span></td></tr>
+<tr><td><code>AnimalSoundAttractZombies</code></td><td>動物叫聲會吸引殭屍</td><td><span class="tag t-on">開</span></td></tr>
+</tbody>
+</table>
+
+<div class="note">
+<h2>調整建議</h2>
+<ul>
+<li><b>想讓開槍沒那麼危險</b>：<code>FirearmNoiseMultiplier</code> 從 2.0 調回 1.0（預設），影響最大。</li>
+<li><b>想讓殭屍更不容易被引來</b>：<code>Hearing</code> 改 3（差），或把 <code>FollowSoundDistance</code> 調小。</li>
+<li><b>多用消音器</b>：正式消音器可減 60% 槍聲，土製的也有 40%。</li>
+<li>每把槍本身的聲音大小寫在模組的武器資料裡，不是伺服器參數，不建議修改。</li>
+<li>修改 sandbox 設定要先關閉伺服器，改完再重開才會生效。</li>
+</ul>
+</div>
+</main>
+</body>
+</html>
